@@ -22,8 +22,8 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Verify and extract the demo bundle
         run: |
-          curl --fail --silent --show-error --location --retry 3 --output demo.zip https://github.com/Zopha-c/birthday-photo-studio/releases/download/v0.1.0-demo/birthday-studio-preview.zip
-          echo "ac9705ef810c282c3efc571637b797cfd85ded92579c9716193d1c9f14659e8a  demo.zip" | sha256sum --check -
+          curl --fail --silent --show-error --location --retry 3 --output demo.zip https://github.com/Zopha-c/birthday-photo-studio/releases/download/v0.1.0-demo/birthday-restored-preview.zip
+          echo "af3e0fcebe6007144fa17a948a0a2d2e4ad7695d68d1465331a026cf5bc4febb  demo.zip" | sha256sum --check -
           mkdir site
           unzip -p demo.zip index.html > site/index.html
           test -s site/index.html
@@ -34,3 +34,4 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
